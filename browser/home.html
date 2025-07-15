@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just Browser - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            placeholder-color: rgba(255, 255, 255, 0.7);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box:focus {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .quick-link {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quick-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .quick-link-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-link-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .quick-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo">Just Browser</h1>
+        <p class="subtitle">Your simple, fast, and secure browsing experience</p>
+        
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Search the web or enter a URL..." id="searchInput">
+        </div>
+        
+        <div class="quick-links">
+            <a href="https://www.google.com" class="quick-link">
+                <div class="quick-link-icon">🔍</div>
+                <div class="quick-link-title">Google</div>
+            </a>
+            <a href="https://www.youtube.com" class="quick-link">
+                <div class="quick-link-icon">📺</div>
+                <div class="quick-link-title">YouTube</div>
+            </a>
+            <a href="https://www.github.com" class="quick-link">
+                <div class="quick-link-icon">💻</div>
+                <div class="quick-link-title">GitHub</div>
+            </a>
+            <a href="https://www.reddit.com" class="quick-link">
+                <div class="quick-link-icon">💬</div>
+                <div class="quick-link-title">Reddit</div>
+            </a>
+            <a href="https://www.wikipedia.org" class="quick-link">
+                <div class="quick-link-icon">📖</div>
+                <div class="quick-link-title">Wikipedia</div>
+            </a>
+            <a href="https://www.stackoverflow.com" class="quick-link">
+                <div class="quick-link-icon">❓</div>
+                <div class="quick-link-title">Stack Overflow</div>
+            </a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Just Browser - Built with Python & PyQt5
+    </div>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    // Check if it's a URL
+                    if (query.includes('.') && !query.includes(' ')) {
+                        // Treat as URL
+                        const url = query.startsWith('http') ? query : 'https://' + query;
+                        window.location.href = url;
+                    } else {
+                        // Treat as search query
+                        window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+                    }
+                }
+            }
+        });
+
+        // Focus on search box when page loads
+        window.addEventListener('load', function() {
+            document.getElementById('searchInput').focus();
+        });
+    </script>
+</body>
+</html> 
